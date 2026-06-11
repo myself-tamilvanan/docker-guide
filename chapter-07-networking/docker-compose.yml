@@ -1,0 +1,39 @@
+# Chapter 07 — Networking Lab
+version: "3.9"
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: ch07-web
+    ports:
+      - "8080:80"
+    networks:
+      - frontend
+    depends_on:
+      - api
+
+  api:
+    image: alpine
+    container_name: ch07-api
+    command: sh -c "while true; do echo 'API running'; sleep 10; done"
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: alpine
+    container_name: ch07-db
+    command: sh -c "while true; do echo 'DB running'; sleep 10; done"
+    networks:
+      - backend
+
+# Run:  docker compose up -d
+# Test web->api (works):  docker exec ch07-web ping -c 2 ch07-api
+# Test web->db (fails):   docker exec ch07-web ping -c 2 ch07-db
+# Stop: docker compose down

@@ -1,0 +1,20 @@
+# Chapter 13 — Final Project Docker Compose
+version: "3.9"
+
+services:
+  website:
+    build: .
+    container_name: final-website
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+# Run:  docker compose up -d --build
+# Open: http://localhost
+# Stop: docker compose down

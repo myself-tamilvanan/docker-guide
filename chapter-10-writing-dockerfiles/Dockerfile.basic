@@ -1,0 +1,16 @@
+# Chapter 10 — Basic Node.js Dockerfile (unoptimized)
+FROM node:20
+
+WORKDIR /app
+
+# Copy EVERYTHING (not optimal — copy package.json first for caching)
+COPY app/ .
+
+RUN npm install
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
+
+# Build: docker build -f Dockerfile.basic -t ch10-basic .
+# Run:   docker run --rm -p 3000:3000 ch10-basic

@@ -1,0 +1,32 @@
+# Chapter 08 — Volumes with Docker Compose
+version: "3.9"
+
+volumes:
+  dbdata:
+  appdata:
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ch08-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: myapp
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    image: alpine
+    container_name: ch08-app
+    volumes:
+      - appdata:/app/data
+    command: sh -c "echo 'Persistent app data' > /app/data/info.txt && cat /app/data/info.txt"
+    depends_on:
+      - db
+
+# Run:           docker compose up
+# Stop (keep):   docker compose down
+# Stop (delete): docker compose down -v

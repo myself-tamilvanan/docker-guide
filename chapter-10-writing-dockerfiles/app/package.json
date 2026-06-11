@@ -1,0 +1,11 @@
+{
+  "name": "ch10-docker-demo",
+  "version": "1.0.0",
+  "description": "Chapter 10 Dockerfile demo app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["docker", "demo"],
+  "license": "MIT"
+}

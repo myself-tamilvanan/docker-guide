@@ -1,0 +1,38 @@
+# Chapter 09 — Flask + Redis Stack
+version: "3.9"
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+
+services:
+  web:
+    build: .
+    container_name: ch09-web
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    networks:
+      - app-network
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: ch09-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+# Run:  docker compose up --build
+# Open: http://localhost:5000
+# Stop: docker compose down
